@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/housefinder/housefinder-modules/main/schema/module.schema.json",
+  "title": "HouseFinder module descriptor",
+  "type": "object",
+  "required": [
+    "name",
+    "version",
+    "kind",
+    "api_version",
+    "min_app_version",
+    "entrypoint"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": ["adapter", "rules"]
+    },
+    "api_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "min_app_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "class_name": {
+      "type": "string"
+    },
+    "entrypoint": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "kind": { "const": "adapter" } }
+      },
+      "then": {
+        "required": ["class_name"],
+        "properties": {
+          "entrypoint": { "pattern": "\\.py$" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "kind": { "const": "rules" } }
+      },
+      "then": {
+        "properties": {
+          "entrypoint": { "pattern": "\\.json$" }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

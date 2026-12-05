@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/housefinder/housefinder-modules/main/schema/modules.schema.json",
+  "title": "HouseFinder signed module manifest",
+  "type": "object",
+  "required": ["schema", "payload", "signature"],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 64
+    },
+    "payload": {
+      "$ref": "#/$defs/payload"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "required": ["schema", "channel", "generated_at", "modules", "revoked"],
+      "properties": {
+        "schema": { "const": 1 },
+        "channel": { "type": "string", "enum": ["stable", "beta"] },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "revoked": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "modules": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/module" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "kind",
+        "api_version",
+        "min_app_version",
+        "url",
+        "sha256",
+        "size"
+      ],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "kind": { "type": "string", "enum": ["adapter", "rules"] },
+        "api_version": { "type": "integer", "minimum": 1 },
+        "min_app_version": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "size": { "type": "integer", "minimum": 0 },
+        "class_name": { "type": "string" },
+        "description": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

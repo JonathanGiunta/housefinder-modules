@@ -1,0 +1,11 @@
+{
+  "name": "tecnorete",
+  "version": "1.1.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "TecnoreteAdapter",
+  "entrypoint": "adapter.py",
+  "description": "Tecnorete adapter - parses the 2026-12 <estate-card :estate=\"{...}\"> JSON layout.",
+  "notes": "Fixes 0 listings after the Tecnorete markup change; also reads the total from the estates-list-heading template."
+}

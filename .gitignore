@@ -1,0 +1,24 @@
+# Generated release artifacts
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+build/
+*.egg-info/
+
+# Secrets - never commit private keys
+*.key
+*.pem
+signing_key*
+housefinder-modules-signing-key.txt
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,48 @@
+name: Validate
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "cryptography>=42" "pytest>=8"
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Build an unsigned test manifest with a throwaway key
+        run: |
+          python - <<'PY'
+          import base64, secrets, subprocess, sys, os
+          key = base64.b64encode(secrets.token_bytes(32)).decode()
+          env = os.environ.copy()
+          env["MODULE_SIGNING_KEY"] = key
+          subprocess.run(
+              [sys.executable, "scripts/build_release.py",
+               "--out-dir", "dist", "--tag", "v0.0.0",
+               "--repo", "test/housefinder-modules"],
+              check=True, env=env,
+          )
+          PY
