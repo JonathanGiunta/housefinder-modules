@@ -1,0 +1,11 @@
+{
+  "name": "casa",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "CasaAdapter",
+  "entrypoint": "adapter.py",
+  "description": "casa.it adapter - parses the current search result cards.",
+  "notes": "HTML parser; runs with a visible browser because the site checks automation."
+}

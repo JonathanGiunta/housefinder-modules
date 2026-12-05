@@ -1,0 +1,11 @@
+{
+  "name": "engelvoelkers",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "EngelVoelkersAdapter",
+  "entrypoint": "adapter.py",
+  "description": "Engel & Voelkers adapter - Italian search results from engelvoelkers.com.",
+  "notes": "Parses the embedded JSON payload when available."
+}

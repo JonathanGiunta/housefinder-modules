@@ -1,0 +1,11 @@
+{
+  "name": "topcasa",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "TopCasaAdapter",
+  "entrypoint": "adapter.py",
+  "description": "TopCasa adapter - parses topcasasrl.it search results.",
+  "notes": "HTML parser."
+}

@@ -1,0 +1,11 @@
+{
+  "name": "idealista",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "IdealistaAdapter",
+  "entrypoint": "adapter.py",
+  "description": "idealista.it adapter - parses the Italian portal search results.",
+  "notes": "Runs with a visible browser because the site checks automation."
+}

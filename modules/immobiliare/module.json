@@ -1,0 +1,11 @@
+{
+  "name": "immobiliare",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "ImmobiliareAdapter",
+  "entrypoint": "adapter.py",
+  "description": "immobiliare.it adapter - parses search result cards.",
+  "notes": "Parser is complete, but the site currently hard-blocks automated access; disabled in the app."
+}

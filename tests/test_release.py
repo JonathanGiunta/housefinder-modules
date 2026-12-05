@@ -86,9 +86,11 @@ def test_build_and_verify(tmp_path):
     assert envelope["schema"] == 1
     assert envelope["payload"]["channel"] == "stable"
     modules = envelope["payload"]["modules"]
-    assert len(modules) == 1
-    entry = modules[0]
-    assert entry["name"] == "tecnorete"
+    expected_names = {
+        path.name for path in (ROOT / "modules").iterdir() if path.is_dir()
+    }
+    assert {item["name"] for item in modules} == expected_names
+    entry = next(item for item in modules if item["name"] == "tecnorete")
     assert entry["version"] == "1.1.0"
     assert entry["url"].endswith("/tecnorete-1.1.0.zip")
     assert entry["url"].startswith(
@@ -157,6 +159,25 @@ def test_tampered_manifest_is_rejected(tmp_path):
     )
     assert result.returncode != 0
     assert "signature" in (result.stderr + result.stdout).lower()
+
+
+def test_every_module_is_packaged(tmp_path):
+    seed, _ = make_keypair(tmp_path)
+    out_dir = build(tmp_path, seed)
+
+    envelope = json.loads((out_dir / "modules.json").read_text(encoding="utf-8"))
+    entries = envelope["payload"]["modules"]
+    assert entries
+
+    for entry in entries:
+        archive = out_dir / f"{entry['name']}-{entry['version']}.zip"
+        assert archive.is_file(), archive
+        with zipfile.ZipFile(archive) as zf:
+            assert "module.json" in zf.namelist()
+            assert "adapter.py" in zf.namelist()
+            module_data = json.loads(zf.read("module.json").decode("utf-8"))
+            assert module_data["name"] == entry["name"]
+            assert module_data["version"] == entry["version"]
 
 
 def test_missing_archive_is_rejected(tmp_path):

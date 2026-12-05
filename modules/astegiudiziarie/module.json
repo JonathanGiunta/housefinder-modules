@@ -1,0 +1,11 @@
+{
+  "name": "astegiudiziarie",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "AsteGiudiziarieAdapter",
+  "entrypoint": "adapter.py",
+  "description": "AsteGiudiziarie adapter - judicial auction listings from astegiudiziarie.it.",
+  "notes": "Aggregates judicial auction listings."
+}

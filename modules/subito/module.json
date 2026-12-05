@@ -1,0 +1,11 @@
+{
+  "name": "subito",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "SubitoAdapter",
+  "entrypoint": "adapter.py",
+  "description": "subito.it adapter - classifieds including private sellers.",
+  "notes": "Parses the embedded JSON payload when available."
+}

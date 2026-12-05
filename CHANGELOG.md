@@ -3,6 +3,22 @@
 All notable changes to the HouseFinder module repository are documented here.
 Module-specific notes live in each module's `CHANGELOG.md`.
 
+## [1.2.0] - 2026-12-05
+
+### Added
+- Module packages for every implemented HouseFinder adapter:
+  `asteannunci`, `astegiudiziarie`, `casa`, `engelvoelkers`, `gabetti`,
+  `idealista`, `immobiliare`, `portalevendite`, `subito`, `tempocasa` and
+  `topcasa` (all 1.0.0).
+- `immobiliare` and `tempocasa` ship their completed parsers; they stay
+  disabled in the app while the sites block automated access.
+- Test that every module folder is packaged into the signed manifest.
+
+### Notes
+- `tecnorete` remains at 1.1.0 with the estate-card JSON fix.
+- The `remax` and `trovacasa` placeholders are not packaged because they have
+  no parser yet.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added

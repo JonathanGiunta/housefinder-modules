@@ -1,0 +1,11 @@
+{
+  "name": "tempocasa",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "TempoCasaAdapter",
+  "entrypoint": "adapter.py",
+  "description": "tempocasa.it adapter - parses search result cards.",
+  "notes": "Parser is ready, but the site is currently protected by a Cloudflare challenge; disabled in the app."
+}

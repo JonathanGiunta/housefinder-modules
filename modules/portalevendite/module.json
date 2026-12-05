@@ -1,0 +1,11 @@
+{
+  "name": "portalevendite",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "PortaleVenditeAdapter",
+  "entrypoint": "adapter.py",
+  "description": "Portale Vendite Pubbliche adapter - Ministry of Justice auction listings.",
+  "notes": "Uses the public search pages of pvp.giustizia.it."
+}

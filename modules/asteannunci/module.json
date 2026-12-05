@@ -1,0 +1,11 @@
+{
+  "name": "asteannunci",
+  "version": "1.0.0",
+  "kind": "adapter",
+  "api_version": 1,
+  "min_app_version": "1.0.0",
+  "class_name": "AsteAnnunciAdapter",
+  "entrypoint": "adapter.py",
+  "description": "AsteAnnunci adapter - auction listings from asteannunci.it.",
+  "notes": "Aggregates judicial auction listings."
+}

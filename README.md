@@ -84,10 +84,18 @@ housefinder-modules/
 ├─ keys/
 │  └─ housefinder-modules.pub   # public key, safe to commit
 ├─ modules/
-│  └─ tecnorete/
-│     ├─ module.json
-│     ├─ adapter.py
-│     └─ CHANGELOG.md
+│  ├─ asteannunci/         # asteannunci.it
+│  ├─ astegiudiziarie/     # astegiudiziarie.it
+│  ├─ casa/                # casa.it
+│  ├─ engelvoelkers/       # engelvoelkers.com
+│  ├─ gabetti/             # gabetti.it
+│  ├─ idealista/           # idealista.it
+│  ├─ immobiliare/         # immobiliare.it (parser ready, site blocks bots)
+│  ├─ portalevendite/      # pvp.giustizia.it
+│  ├─ subito/              # subito.it
+│  ├─ tecnorete/           # tecnorete.it
+│  ├─ tempocasa/           # tempocasa.it (parser ready, Cloudflare)
+│  └─ topcasa/             # topcasasrl.it
 ├─ schema/
 │  ├─ module.schema.json
 │  └─ modules.schema.json
@@ -106,6 +114,8 @@ housefinder-modules/
 ```
 
 `dist/` is generated locally and by CI; it is gitignored.
+
+Each module folder contains `module.json`, `adapter.py` and `CHANGELOG.md`.
 
 ---
 
