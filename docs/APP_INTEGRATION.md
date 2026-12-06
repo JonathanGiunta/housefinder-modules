@@ -61,7 +61,7 @@ adapter or the previous working version.
 ## Storage layout
 
 ```
-%LOCALAPPDATA%\HouseFinder\
+Documents\HouseFinder\
 ├─ modules\
 │  └─ tecnorete\
 │     ├─ 1.0.0\          # optional, downloaded
@@ -117,8 +117,11 @@ Expose the active source in the GUI/log, e.g.
 
 ## UX
 
-- Check at most once per day; add a manual **Check for module updates**
-  action.
+- Check on startup (after the main window is visible) and on the manual
+  **Check for updates** action. The request uses `If-None-Match`, so an
+  unchanged manifest costs one cheap conditional request.
+- Ask the user before downloading, show determinate progress in the status
+  bar, and confirm when the install finishes.
 - Show a non-blocking status: "Module updates available (1)".
 - Show changelog/notes before applying (or in the log after applying).
 - Apply on next start/cycle, not mid-scrape.
