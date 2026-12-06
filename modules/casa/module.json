@@ -1,6 +1,6 @@
 {
   "name": "casa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "adapter",
   "api_version": 1,
   "min_app_version": "1.0.0",

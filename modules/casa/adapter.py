@@ -5,6 +5,7 @@ adapters/casa.py — Adapter for casa.it
 from __future__ import annotations
 
 import logging
+import re
 import urllib.parse
 from typing import List
 
@@ -38,6 +39,21 @@ class CasaAdapter(BaseAdapter):
         listings but program said captcha — this was the bug.
         """
         lower = html.lower()
+        # Two DataDome challenge layouts seen on casa.it (2026-12):
+        # 1) Visible copy "Ci assicuriamo di dialogare con te e non con un
+        #    robot." next to a CAPTCHA widget.
+        # 2) An iframe-only page (title="DataDome CAPTCHA",
+        #    geo.captcha-delivery.com) with no visible text; it used to be
+        #    misclassified as a blank page and reloaded.
+        # Whitespace is normalised because the sentence can wrap in the DOM.
+        compact = re.sub(r"\s+", " ", lower)
+        if (
+            "assicuriamo di dialogare con te" in compact
+            or "non con un robot" in compact
+        ):
+            return True
+        if "captcha-delivery.com" in lower or "datadome captcha" in lower:
+            return True
         # New casa.it uses csaSrpcard__cnt-card (Busto Arsizio sample 2026-09-01)
         if "csasrpcard" in lower or "casa-property" in lower or "srp-card" in lower or "property__price" in lower:
             if "€" in html or "price" in lower or "csasrpcard__det__feats--price" in lower:
